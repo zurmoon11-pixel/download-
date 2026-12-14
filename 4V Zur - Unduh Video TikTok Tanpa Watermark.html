@@ -1,0 +1,1106 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>4V Zur — Unduh Video TikTok Tanpa Watermark</title>
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Lenis Smooth Scroll -->
+    <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+    <!-- GSAP & ScrollTrigger -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        slatezinc: {
+                            850: '#1e1e22',
+                            900: '#18181b',
+                            950: '#121215',
+                        }
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 6s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float': 'float 7s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-12px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Lenis Recommended CSS */
+        html.lenis, html.lenis body {
+            height: auto;
+        }
+        .lenis.lenis-smooth {
+            scroll-behavior: auto !important;
+        }
+        .lenis.lenis-smooth [data-lenis-prevent] {
+            overscroll-behavior: contain;
+        }
+        .lenis.lenis-stopped {
+            overflow: hidden;
+        }
+
+        /* Custom Scrollbar & Monochrome Glass Utilities */
+        body {
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            background: radial-gradient(circle at 50% 0%, #27272a 0%, #18181b 55%, #121214 100%);
+        }
+        html.light body {
+            background: radial-gradient(circle at 50% 0%, #f4f4f5 0%, #e4e4e7 55%, #d4d4d8 100%);
+        }
+
+        /* Glassmorphism Surfaces */
+        .glass-panel {
+            background: rgba(39, 39, 42, 0.45);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.35), inset 0 1px 0 0 rgba(255, 255, 255, 0.1);
+        }
+        html.light .glass-panel {
+            background: rgba(255, 255, 255, 0.65);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(24, 24, 27, 0.1);
+            box-shadow: 0 8px 32px 0 rgba(24, 24, 27, 0.08), inset 0 1px 0 0 rgba(255, 255, 255, 0.8);
+        }
+
+        .glass-card {
+            background: linear-gradient(145deg, rgba(63, 63, 70, 0.35) 0%, rgba(24, 24, 27, 0.55) 100%);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 4px 24px -1px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.35s ease;
+        }
+        .glass-card:hover {
+            border-color: rgba(255, 255, 255, 0.25);
+            box-shadow: 0 12px 32px -4px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+        }
+        html.light .glass-card {
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.78) 0%, rgba(244, 244, 245, 0.65) 100%);
+            border: 1px solid rgba(24, 24, 27, 0.09);
+            box-shadow: 0 4px 20px -1px rgba(0, 0, 0, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+        }
+        html.light .glass-card:hover {
+            border-color: rgba(24, 24, 27, 0.22);
+            box-shadow: 0 12px 28px -4px rgba(0, 0, 0, 0.12);
+        }
+
+        /* Monochrome Silver Gradient Text */
+        .mono-gradient-text {
+            background: linear-gradient(135deg, #ffffff 0%, #d4d4d8 50%, #71717a 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        html.light .mono-gradient-text {
+            background: linear-gradient(135deg, #09090b 0%, #3f3f46 55%, #71717a 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Interactive Spring & Shimmer Button Animation */
+        .btn-interactive {
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease, background-color 0.25s ease, border-color 0.25s ease;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .btn-interactive::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 60%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+            transform: skewX(-20deg);
+            transition: left 0.6s ease;
+            pointer-events: none;
+        }
+        .btn-interactive:hover {
+            transform: translateY(-2px) scale(1.015);
+        }
+        .btn-interactive:hover::after {
+            left: 140%;
+        }
+        .btn-interactive:active {
+            transform: translateY(1px) scale(0.95) !important;
+            transition: transform 0.08s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Ripple Effect Circle */
+        .btn-ripple {
+            position: absolute;
+            border-radius: 50%;
+            transform: scale(0);
+            animation: ripple-anim 0.55s linear;
+            background-color: rgba(255, 255, 255, 0.35);
+            pointer-events: none;
+        }
+        html.light .btn-ripple {
+            background-color: rgba(24, 24, 27, 0.18);
+        }
+        @keyframes ripple-anim {
+            to {
+                transform: scale(4);
+                opacity: 0;
+            }
+        }
+
+        /* Smooth Accordion */
+        .faq-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.35s cubic-bezier(0.4, 0, 0.2, 1), padding 0.3s ease;
+        }
+        .faq-item.active .faq-content {
+            max-height: 300px;
+        }
+        .faq-item.active .faq-icon {
+            transform: rotate(180deg);
+        }
+    </style>
+</head>
+<body class="bg-[#18181b] text-zinc-100 dark:text-zinc-100 light:text-zinc-900 transition-colors duration-300 min-h-screen flex flex-col">
+
+    <!-- Background Ambient Monochrome Glow Effects -->
+    <div class="fixed inset-0 pointer-events-none overflow-hidden z-0">
+        <div class="absolute -top-32 left-1/4 w-[500px] h-[500px] bg-zinc-400/10 dark:bg-zinc-300/10 rounded-full blur-[140px] animate-pulse-slow"></div>
+        <div class="absolute top-1/2 -right-24 w-[420px] h-[420px] bg-zinc-500/10 dark:bg-zinc-500/15 rounded-full blur-[130px] animate-float"></div>
+        <div class="absolute -bottom-32 -left-20 w-[450px] h-[450px] bg-zinc-300/10 dark:bg-zinc-400/10 rounded-full blur-[140px] animate-pulse-slow"></div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2.5 max-w-sm w-full px-4 sm:px-0 pointer-events-none"></div>
+
+    <!-- Header / Navbar -->
+    <header class="sticky top-0 z-40 glass-panel border-x-0 border-t-0">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+            <!-- Brand Logo -->
+            <a href="#" class="flex items-center gap-2.5 group">
+                <div class="relative w-9 h-9 rounded-xl bg-zinc-800/90 dark:bg-zinc-800/90 flex items-center justify-center border border-zinc-600/50 overflow-hidden shadow-lg">
+                    <span class="absolute -left-1 -top-1 w-4 h-4 bg-white/40 rounded-full blur-[5px]"></span>
+                    <i data-lucide="download-cloud" class="w-5 h-5 text-white relative z-10 group-hover:scale-110 transition-transform duration-300"></i>
+                </div>
+                <span class="font-extrabold text-xl tracking-tight text-zinc-900 dark:text-white">
+                    4V <span class="text-zinc-500 dark:text-zinc-400">Zur</span>
+                </span>
+            </a>
+
+            <!-- Navigation Links & Theme Toggle -->
+            <div class="flex items-center gap-2 sm:gap-6">
+                <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-zinc-600 dark:text-zinc-400">
+                    <a href="#cara-unduh" class="smooth-anchor hover:text-zinc-950 dark:hover:text-white transition-colors">Cara Unduh</a>
+                    <a href="#riwayat" class="smooth-anchor hover:text-zinc-950 dark:hover:text-white transition-colors">Riwayat</a>
+                    <a href="#faq" class="smooth-anchor hover:text-zinc-950 dark:hover:text-white transition-colors">FAQ</a>
+                </nav>
+
+                <!-- Theme Toggle Button -->
+                <button id="theme-toggle" aria-label="Ganti Tema" class="btn-interactive p-2.5 rounded-xl glass-card text-zinc-700 dark:text-zinc-200 cursor-pointer">
+                    <i data-lucide="sun" class="w-5 h-5 hidden dark:block text-zinc-200"></i>
+                    <i data-lucide="moon" class="w-5 h-5 block dark:hidden text-zinc-800"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow relative z-10">
+
+        <!-- Hero & Downloader Section -->
+        <section class="pt-14 pb-16 sm:pt-24 sm:pb-24 px-4 sm:px-6">
+            <div class="max-w-4xl mx-auto text-center">
+                <!-- Badge -->
+                <div class="hero-stagger inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-card text-xs font-semibold text-zinc-700 dark:text-zinc-200 mb-6">
+                    <span class="w-2 h-2 rounded-full bg-zinc-900 dark:bg-white animate-ping"></span>
+                    <span>Gratis • Cepat • Kualitas HD Tanpa Watermark</span>
+                </div>
+
+                <!-- Hero Heading -->
+                <h1 class="hero-stagger text-3xl sm:text-5xl md:text-6xl font-extrabold tracking-tight leading-tight mb-5 text-zinc-900 dark:text-white">
+                    <span class="mono-gradient-text">4V Zur</span> — Unduh Video TikTok Tanpa Watermark
+                </h1>
+                <p class="hero-stagger text-base sm:text-lg text-zinc-600 dark:text-zinc-400 max-w-2xl mx-auto mb-10 leading-relaxed">
+                    Simpan video TikTok favorit Anda dalam format MP4 berkualitas tinggi (HD) atau ekstrak audio MP3 secara instan dengan antarmuka kaca monokrom yang elegan.
+                </p>
+
+                <!-- Input & Action Box -->
+                <div class="hero-stagger max-w-3xl mx-auto">
+                    <form id="download-form" class="relative group">
+                        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 p-2 rounded-2xl glass-panel focus-within:border-zinc-400 dark:focus-within:border-zinc-400 transition-all shadow-2xl">
+                            
+                            <!-- Input Wrapper -->
+                            <div class="relative flex-grow flex items-center">
+                                <div class="pl-3.5 pr-2 text-zinc-400">
+                                    <i data-lucide="link-2" class="w-5 h-5"></i>
+                                </div>
+                                <input 
+                                    type="text" 
+                                    id="tiktok-url" 
+                                    autocomplete="off"
+                                    placeholder="Tempel tautan video TikTok di sini (https://www.tiktok.com/...)" 
+                                    class="w-full py-3.5 pr-24 bg-transparent text-zinc-900 dark:text-white placeholder-zinc-500 dark:placeholder-zinc-400 text-sm sm:text-base focus:outline-none"
+                                >
+                                
+                                <!-- Clear Button (Hidden when empty) -->
+                                <button 
+                                    type="button" 
+                                    id="clear-btn" 
+                                    title="Hapus tautan"
+                                    class="btn-interactive hidden absolute right-20 p-1.5 text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white rounded-lg transition-colors cursor-pointer"
+                                >
+                                    <i data-lucide="x" class="w-4 h-4"></i>
+                                </button>
+
+                                <!-- Paste Button inside Input Bar -->
+                                <button 
+                                    type="button" 
+                                    id="paste-btn" 
+                                    class="btn-interactive absolute right-2 px-3 py-1.5 rounded-xl bg-zinc-200/80 dark:bg-zinc-700/70 hover:bg-zinc-300 dark:hover:bg-zinc-600/80 text-zinc-800 dark:text-zinc-100 text-xs sm:text-sm font-semibold flex items-center gap-1.5 border border-zinc-300/60 dark:border-zinc-500/40 cursor-pointer"
+                                >
+                                    <i data-lucide="clipboard-paste" class="w-3.5 h-3.5"></i>
+                                    <span>Tempel</span>
+                                </button>
+                            </div>
+
+                            <!-- Primary Download Submit Button -->
+                            <button 
+                                type="submit" 
+                                id="submit-btn"
+                                class="btn-interactive bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-950 hover:bg-zinc-800 dark:hover:bg-white font-bold px-7 py-3.5 sm:py-4 rounded-xl flex items-center justify-center gap-2.5 text-sm sm:text-base shrink-0 shadow-lg shadow-black/25 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
+                            >
+                                <span id="btn-icon"><i data-lucide="download" class="w-5 h-5"></i></span>
+                                <span id="btn-spinner" class="hidden">
+                                    <svg class="animate-spin h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                                        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                                        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                                    </svg>
+                                </span>
+                                <span id="btn-text">Unduh</span>
+                            </button>
+                        </div>
+                    </form>
+
+                    <!-- Validation Error Box -->
+                    <div id="error-box" class="hidden mt-4 p-3.5 rounded-xl glass-panel border-red-400/40 text-red-700 dark:text-red-300 text-sm flex items-center justify-center gap-2 text-left">
+                        <i data-lucide="alert-circle" class="w-5 h-5 shrink-0"></i>
+                        <span id="error-message">Tautan tidak valid.</span>
+                    </div>
+
+                    <!-- Quick Demo Link Helper -->
+                    <div class="mt-4 flex flex-wrap items-center justify-center gap-2 text-xs text-zinc-600 dark:text-zinc-400">
+                        <span>Ingin mencoba cepat?</span>
+                        <button type="button" id="try-sample-btn" class="btn-interactive px-2.5 py-1 rounded-lg glass-card text-zinc-900 dark:text-zinc-200 font-medium inline-flex items-center gap-1 cursor-pointer">
+                            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Gunakan Tautan Contoh
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Result Container (Hidden initially) -->
+                <div id="result-container" class="hidden max-w-3xl mx-auto mt-10 text-left">
+                    <!-- Fallback / Demo Mode Notice Banner -->
+                    <div id="demo-notice" class="hidden mb-4 p-4 rounded-2xl glass-panel border-zinc-400/30 text-zinc-700 dark:text-zinc-300 text-xs sm:text-sm flex items-start gap-3">
+                        <i data-lucide="info" class="w-5 h-5 shrink-0 mt-0.5 text-zinc-500 dark:text-zinc-300"></i>
+                        <div>
+                            <p class="font-semibold text-zinc-900 dark:text-white">Mode Demonstrasi Interaktif Aktif</p>
+                            <p class="opacity-90 mt-0.5">Koneksi langsung ke API publik dibatasi oleh kebijakan CORS browser atau jaringan pratinjau. Menampilkan pratinjau simulasi lengkap.</p>
+                        </div>
+                    </div>
+
+                    <!-- Video Result Card -->
+                    <div class="p-5 sm:p-6 rounded-3xl glass-panel shadow-2xl">
+                        <div class="flex flex-col md:flex-row gap-6">
+                            <!-- Thumbnail Preview -->
+                            <div class="relative w-full md:w-56 aspect-[9/14] sm:aspect-[9/13] rounded-2xl overflow-hidden bg-zinc-900 shrink-0 group border border-white/15">
+                                <img id="res-thumbnail" src="" alt="Thumbnail Video TikTok" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='https://placehold.co/400x600/27272a/e4e4e7?text=TikTok+Video'">
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/20"></div>
+                                
+                                <!-- Duration Badge -->
+                                <span id="res-duration" class="absolute bottom-3 right-3 px-2.5 py-1 rounded-lg bg-black/70 backdrop-blur-md text-white text-xs font-semibold flex items-center gap-1 border border-white/10">
+                                    <i data-lucide="clock" class="w-3 h-3 text-zinc-300"></i> 00:15
+                                </span>
+
+                                <!-- Status Badge -->
+                                <span id="res-badge" class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-zinc-100 text-zinc-900 text-[11px] font-bold uppercase tracking-wider shadow">
+                                    Siap Diunduh
+                                </span>
+                            </div>
+
+                            <!-- Metadata & Download Options -->
+                            <div class="flex-grow flex flex-col justify-between">
+                                <div>
+                                    <!-- Creator Profile -->
+                                    <div class="flex items-center gap-3 mb-4">
+                                        <img id="res-avatar" src="" alt="Avatar Kreator" class="w-11 h-11 rounded-full object-cover border-2 border-zinc-400/60" onerror="this.src='https://placehold.co/100x100/3f3f46/ffffff?text=TK'">
+                                        <div>
+                                            <h3 id="res-author-name" class="font-bold text-base text-zinc-900 dark:text-white leading-tight">Nama Kreator</h3>
+                                            <p id="res-author-username" class="text-xs text-zinc-500 dark:text-zinc-400">@username</p>
+                                        </div>
+                                    </div>
+
+                                    <!-- Video Caption / Title -->
+                                    <p id="res-title" class="text-sm text-zinc-700 dark:text-zinc-300 line-clamp-3 mb-5 leading-relaxed bg-zinc-900/5 dark:bg-black/25 p-3.5 rounded-xl border border-zinc-300/40 dark:border-white/10">
+                                        Deskripsi video TikTok akan muncul di sini...
+                                    </p>
+                                </div>
+
+                                <!-- Download Action Buttons -->
+                                <div class="space-y-2.5">
+                                    <button type="button" id="dl-hd" class="btn-interactive w-full py-3.5 px-4 rounded-xl bg-zinc-900 dark:bg-white text-white dark:text-zinc-950 font-bold text-sm flex items-center justify-between shadow-lg cursor-pointer">
+                                        <span class="flex items-center gap-2">
+                                            <i data-lucide="sparkles" class="w-4 h-4"></i>
+                                            <span>Unduh MP4 HD (Tanpa Watermark)</span>
+                                        </span>
+                                        <span class="text-xs px-2 py-0.5 rounded bg-white/15 dark:bg-black/10 font-extrabold">1080p HD</span>
+                                    </button>
+
+                                    <button type="button" id="dl-no-wm" class="btn-interactive w-full py-3 px-4 rounded-xl glass-card text-zinc-800 dark:text-zinc-100 font-semibold text-sm flex items-center justify-between cursor-pointer">
+                                        <span class="flex items-center gap-2">
+                                            <i data-lucide="video" class="w-4 h-4"></i>
+                                            <span>Unduh MP4 (Dengan Watermark)</span>
+                                        </span>
+                                        <span class="text-xs px-2 py-0.5 rounded bg-zinc-500/20 font-bold">Standar</span>
+                                    </button>
+
+                                    <button type="button" id="dl-mp3" class="btn-interactive w-full py-3 px-4 rounded-xl glass-card text-zinc-700 dark:text-zinc-300 font-semibold text-sm flex items-center justify-between cursor-pointer">
+                                        <span class="flex items-center gap-2">
+                                            <i data-lucide="music" class="w-4 h-4"></i>
+                                            <span>Unduh Audio MP3</span>
+                                        </span>
+                                        <span class="text-xs text-zinc-500 dark:text-zinc-400 font-medium">Audio Saja</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Download History Section -->
+        <section id="riwayat" class="reveal-section py-14 px-4 sm:px-6 border-t border-zinc-300/40 dark:border-white/10">
+            <div class="max-w-5xl mx-auto">
+                <div class="reveal-item flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+                    <div>
+                        <h2 class="text-2xl font-bold flex items-center gap-2.5 text-zinc-900 dark:text-white">
+                            <i data-lucide="history" class="w-6 h-6 text-zinc-500 dark:text-zinc-300"></i>
+                            <span>Riwayat Unduhan</span>
+                        </h2>
+                        <p class="text-sm text-zinc-600 dark:text-zinc-400 mt-1">Video yang baru saja Anda proses tersimpan secara lokal di browser ini.</p>
+                    </div>
+                    <button id="clear-history-btn" class="btn-interactive hidden self-start sm:self-auto px-4 py-2 rounded-xl glass-card text-zinc-700 dark:text-zinc-300 hover:text-red-500 dark:hover:text-red-400 text-xs font-semibold flex items-center gap-1.5 cursor-pointer">
+                        <i data-lucide="trash-2" class="w-4 h-4"></i>
+                        <span>Hapus Riwayat</span>
+                    </button>
+                </div>
+
+                <!-- Empty History State -->
+                <div id="empty-history" class="reveal-item text-center py-12 px-4 rounded-3xl glass-panel border-dashed">
+                    <div class="w-12 h-12 rounded-2xl glass-card flex items-center justify-center mx-auto mb-3 text-zinc-500 dark:text-zinc-400">
+                        <i data-lucide="folder-open" class="w-6 h-6"></i>
+                    </div>
+                    <p class="text-sm font-medium text-zinc-800 dark:text-zinc-200">Belum ada riwayat unduhan</p>
+                    <p class="text-xs text-zinc-500 dark:text-zinc-400 mt-1">Tempel tautan TikTok di atas untuk mulai mengunduh video pertama Anda.</p>
+                </div>
+
+                <!-- History Grid -->
+                <div id="history-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+            </div>
+        </section>
+
+        <!-- How To Use Section (3 Easy Steps) -->
+        <section id="cara-unduh" class="reveal-section py-16 sm:py-24 px-4 sm:px-6 border-t border-zinc-300/40 dark:border-white/10">
+            <div class="max-w-5xl mx-auto">
+                <div class="reveal-item text-center max-w-2xl mx-auto mb-12">
+                    <span class="text-xs font-bold uppercase tracking-widest text-zinc-500 dark:text-zinc-400">Panduan Praktis</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold mt-2 text-zinc-900 dark:text-white">Cara Mengunduh Video TikTok</h2>
+                    <p class="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 mt-2">Hanya butuh waktu beberapa detik untuk menyimpan video tanpa tanda air ke perangkat Anda.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- Step 1 -->
+                    <div class="reveal-card p-6 rounded-3xl glass-card relative overflow-hidden group">
+                        <div class="w-12 h-12 rounded-2xl bg-zinc-200/80 dark:bg-white/10 text-zinc-800 dark:text-white flex items-center justify-center font-extrabold text-xl mb-5 group-hover:scale-110 transition-transform duration-300 border border-white/10">
+                            <i data-lucide="share-2" class="w-6 h-6"></i>
+                        </div>
+                        <span class="absolute top-6 right-6 text-4xl font-black text-zinc-900/5 dark:text-white/5 select-none">01</span>
+                        <h3 class="text-lg font-bold mb-2 text-zinc-900 dark:text-white">Salin Tautan Video</h3>
+                        <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                            Buka aplikasi TikTok, pilih video yang ingin disimpan, ketuk tombol <strong>Bagikan (Share)</strong>, lalu pilih <strong>Salin Tautan</strong>.
+                        </p>
+                    </div>
+
+                    <!-- Step 2 -->
+                    <div class="reveal-card p-6 rounded-3xl glass-card relative overflow-hidden group">
+                        <div class="w-12 h-12 rounded-2xl bg-zinc-200/80 dark:bg-white/10 text-zinc-800 dark:text-white flex items-center justify-center font-extrabold text-xl mb-5 group-hover:scale-110 transition-transform duration-300 border border-white/10">
+                            <i data-lucide="clipboard-check" class="w-6 h-6"></i>
+                        </div>
+                        <span class="absolute top-6 right-6 text-4xl font-black text-zinc-900/5 dark:text-white/5 select-none">02</span>
+                        <h3 class="text-lg font-bold mb-2 text-zinc-900 dark:text-white">Tempel di 4V Zur</h3>
+                        <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                            Kembali ke halaman ini, ketuk tombol <strong>Tempel</strong> pada kolom input di atas, lalu tekan tombol <strong>Unduh</strong>.
+                        </p>
+                    </div>
+
+                    <!-- Step 3 -->
+                    <div class="reveal-card p-6 rounded-3xl glass-card relative overflow-hidden group">
+                        <div class="w-12 h-12 rounded-2xl bg-zinc-200/80 dark:bg-white/10 text-zinc-800 dark:text-white flex items-center justify-center font-extrabold text-xl mb-5 group-hover:scale-110 transition-transform duration-300 border border-white/10">
+                            <i data-lucide="check-circle-2" class="w-6 h-6"></i>
+                        </div>
+                        <span class="absolute top-6 right-6 text-4xl font-black text-zinc-900/5 dark:text-white/5 select-none">03</span>
+                        <h3 class="text-lg font-bold mb-2 text-zinc-900 dark:text-white">Simpan MP4 / MP3</h3>
+                        <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                            Pilih format <strong>MP4 HD Tanpa Watermark</strong>, <strong>MP4 Standar</strong>, atau <strong>MP3 Audio</strong>. File langsung tersimpan.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Accordion Section -->
+        <section id="faq" class="reveal-section py-16 sm:py-24 px-4 sm:px-6 border-t border-zinc-300/40 dark:border-white/10">
+            <div class="max-w-3xl mx-auto">
+                <div class="reveal-item text-center mb-12">
+                    <span class="text-xs font-bold uppercase tracking-widest text-zinc-500 dark:text-zinc-400">Tanya Jawab</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold mt-2 text-zinc-900 dark:text-white">Pertanyaan Umum (FAQ)</h2>
+                    <p class="text-sm text-zinc-600 dark:text-zinc-400 mt-2">Informasi penting seputar penggunaan layanan 4V Zur.</p>
+                </div>
+
+                <div class="space-y-3.5" id="faq-container">
+                    <!-- FAQ 1 -->
+                    <div class="reveal-card faq-item rounded-2xl glass-card overflow-hidden">
+                        <button type="button" class="faq-trigger w-full p-5 text-left flex items-center justify-between gap-4 font-semibold text-sm sm:text-base text-zinc-900 dark:text-white cursor-pointer">
+                            <span>Apakah layanan 4V Zur ini sepenuhnya gratis?</span>
+                            <i data-lucide="chevron-down" class="faq-icon w-5 h-5 text-zinc-400 transition-transform duration-300 shrink-0"></i>
+                        </button>
+                        <div class="faq-content px-5 text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                            <p class="pb-5">Ya, 100% gratis! Anda dapat mengunduh video TikTok sebanyak yang Anda mau tanpa batas harian, tanpa perlu mendaftar akun, dan tanpa biaya langganan.</p>
+                        </div>
+                    </div>
+
+                    <!-- FAQ 2 -->
+                    <div class="reveal-card faq-item rounded-2xl glass-card overflow-hidden">
+                        <button type="button" class="faq-trigger w-full p-5 text-left flex items-center justify-between gap-4 font-semibold text-sm sm:text-base text-zinc-900 dark:text-white cursor-pointer">
+                            <span>Apakah video yang diunduh benar-benar tanpa watermark?</span>
+                            <i data-lucide="chevron-down" class="faq-icon w-5 h-5 text-zinc-400 transition-transform duration-300 shrink-0"></i>
+                        </button>
+                        <div class="faq-content px-5 text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                            <p class="pb-5">Benar. Sistem kami mengambil aliran video asli sehingga logo TikTok dan ID pengguna yang biasanya melayang di layar akan hilang sepenuhnya, menghasilkan video bersih siap tonton.</p>
+                        </div>
+                    </div>
+
+                    <!-- FAQ 3 -->
+                    <div class="reveal-card faq-item rounded-2xl glass-card overflow-hidden">
+                        <button type="button" class="faq-trigger w-full p-5 text-left flex items-center justify-between gap-4 font-semibold text-sm sm:text-base text-zinc-900 dark:text-white cursor-pointer">
+                            <span>Di mana file video disimpan setelah diunduh?</span>
+                            <i data-lucide="chevron-down" class="faq-icon w-5 h-5 text-zinc-400 transition-transform duration-300 shrink-0"></i>
+                        </button>
+                        <div class="faq-content px-5 text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                            <p class="pb-5">File otomatis disimpan ke folder <strong>Unduhan (Downloads)</strong> bawaan browser Anda. Pada ponsel Android maupun iPhone, video juga akan langsung muncul di aplikasi Galeri atau Foto.</p>
+                        </div>
+                    </div>
+
+                    <!-- FAQ 4 -->
+                    <div class="reveal-card faq-item rounded-2xl glass-card overflow-hidden">
+                        <button type="button" class="faq-trigger w-full p-5 text-left flex items-center justify-between gap-4 font-semibold text-sm sm:text-base text-zinc-900 dark:text-white cursor-pointer">
+                            <span>Bisakah saya mengunduh video dari akun TikTok yang dikunci (Private)?</span>
+                            <i data-lucide="chevron-down" class="faq-icon w-5 h-5 text-zinc-400 transition-transform duration-300 shrink-0"></i>
+                        </button>
+                        <div class="faq-content px-5 text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                            <p class="pb-5">Tidak. Demi menghormati privasi pengguna, 4V Zur hanya dapat memproses dan mengunduh video dari akun TikTok yang bersifat publik.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="glass-panel border-x-0 border-b-0 py-8 px-4 sm:px-6 text-center text-xs sm:text-sm text-zinc-500 dark:text-zinc-400 relative z-10">
+        <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-2 font-bold text-zinc-800 dark:text-zinc-200">
+                <span>4V <span class="text-zinc-500">Zur</span></span>
+                <span class="text-zinc-400 font-normal">© 2026</span>
+            </div>
+            <p class="max-w-md text-xs text-zinc-500 dark:text-zinc-400">
+                4V Zur tidak berafiliasi dengan TikTok atau ByteDance Ltd. Harap hormati hak cipta kreator konten saat mengunduh video.
+            </p>
+        </div>
+    </footer>
+
+    <!-- Application Logic -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Initialize Lucide Icons
+            lucide.createIcons();
+
+            // --- 0. Lenis Smooth Scroll & GSAP ScrollTrigger Setup ---
+            gsap.registerPlugin(ScrollTrigger);
+
+            const lenis = new Lenis({
+                duration: 1.2,
+                easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+                smoothWheel: true,
+                wheelMultiplier: 0.95,
+                touchMultiplier: 1.5
+            });
+
+            lenis.on('scroll', ScrollTrigger.update);
+
+            gsap.ticker.add((time) => {
+                lenis.raf(time * 1000);
+            });
+            gsap.ticker.lagSmoothing(0);
+
+            // Smooth Anchor Navigation via Lenis
+            document.querySelectorAll('.smooth-anchor').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    const targetEl = document.querySelector(targetId);
+                    if (targetEl) {
+                        lenis.scrollTo(targetEl, { offset: -70 });
+                    }
+                });
+            });
+
+            // Hero Entrance Stagger Animation
+            gsap.from('.hero-stagger', {
+                y: 28,
+                opacity: 0,
+                duration: 0.85,
+                stagger: 0.14,
+                ease: 'power3.out',
+                clearProps: 'transform'
+            });
+
+            // Section & Card Scroll-Triggered Stagger Reveal
+            document.querySelectorAll('.reveal-section').forEach((section) => {
+                const items = section.querySelectorAll('.reveal-item, .reveal-card');
+                if (items.length > 0) {
+                    gsap.from(items, {
+                        scrollTrigger: {
+                            trigger: section,
+                            start: 'top 84%',
+                            toggleActions: 'play none none none'
+                        },
+                        y: 32,
+                        opacity: 0,
+                        duration: 0.75,
+                        stagger: 0.12,
+                        ease: 'power3.out',
+                        clearProps: 'transform'
+                    });
+                }
+            });
+
+            // Interactive Button Ripple Effect on Click/Tap
+            document.addEventListener('click', (e) => {
+                const btn = e.target.closest('.btn-interactive');
+                if (!btn || btn.disabled) return;
+
+                const rect = btn.getBoundingClientRect();
+                const circle = document.createElement('span');
+                const diameter = Math.max(rect.width, rect.height);
+                const radius = diameter / 2;
+
+                circle.style.width = circle.style.height = `${diameter}px`;
+                circle.style.left = `${e.clientX - rect.left - radius}px`;
+                circle.style.top = `${e.clientY - rect.top - radius}px`;
+                circle.classList.add('btn-ripple');
+
+                const existingRipple = btn.querySelector('.btn-ripple');
+                if (existingRipple) existingRipple.remove();
+
+                btn.appendChild(circle);
+                setTimeout(() => circle.remove(), 600);
+            });
+
+            // DOM Elements
+            const htmlEl = document.documentElement;
+            const themeToggleBtn = document.getElementById('theme-toggle');
+            const downloadForm = document.getElementById('download-form');
+            const urlInput = document.getElementById('tiktok-url');
+            const pasteBtn = document.getElementById('paste-btn');
+            const clearBtn = document.getElementById('clear-btn');
+            const trySampleBtn = document.getElementById('try-sample-btn');
+            const submitBtn = document.getElementById('submit-btn');
+            const btnIcon = document.getElementById('btn-icon');
+            const btnSpinner = document.getElementById('btn-spinner');
+            const btnText = document.getElementById('btn-text');
+            const errorBox = document.getElementById('error-box');
+            const errorMessage = document.getElementById('error-message');
+
+            // Result Elements
+            const resultContainer = document.getElementById('result-container');
+            const demoNotice = document.getElementById('demo-notice');
+            const resThumbnail = document.getElementById('res-thumbnail');
+            const resDuration = document.getElementById('res-duration');
+            const resBadge = document.getElementById('res-badge');
+            const resAvatar = document.getElementById('res-avatar');
+            const resAuthorName = document.getElementById('res-author-name');
+            const resAuthorUsername = document.getElementById('res-author-username');
+            const resTitle = document.getElementById('res-title');
+            const dlNoWmBtn = document.getElementById('dl-no-wm');
+            const dlHdBtn = document.getElementById('dl-hd');
+            const dlMp3Btn = document.getElementById('dl-mp3');
+
+            // History Elements
+            const historyGrid = document.getElementById('history-grid');
+            const emptyHistory = document.getElementById('empty-history');
+            const clearHistoryBtn = document.getElementById('clear-history-btn');
+
+            // State
+            let currentVideoData = null;
+            const STORAGE_KEY = '4vzur_history_v1';
+
+            // --- 1. Theme Management ---
+            const savedTheme = localStorage.getItem('4vzur_theme');
+            if (savedTheme === 'light') {
+                htmlEl.classList.remove('dark');
+                htmlEl.classList.add('light');
+            } else {
+                htmlEl.classList.add('dark');
+                htmlEl.classList.remove('light');
+            }
+
+            themeToggleBtn.addEventListener('click', () => {
+                if (htmlEl.classList.contains('dark')) {
+                    htmlEl.classList.remove('dark');
+                    htmlEl.classList.add('light');
+                    localStorage.setItem('4vzur_theme', 'light');
+                } else {
+                    htmlEl.classList.add('dark');
+                    htmlEl.classList.remove('light');
+                    localStorage.setItem('4vzur_theme', 'dark');
+                }
+            });
+
+            // --- 2. Toast Notification System ---
+            function showToast(message, type = 'success') {
+                const container = document.getElementById('toast-container');
+                const toast = document.createElement('div');
+                
+                const colors = {
+                    success: 'glass-panel text-zinc-900 dark:text-white border-zinc-400/50',
+                    error: 'bg-red-600/90 backdrop-blur-md text-white border-red-400',
+                    info: 'glass-panel text-zinc-800 dark:text-zinc-200 border-zinc-500/40'
+                };
+                const icons = {
+                    success: 'check-circle',
+                    error: 'alert-triangle',
+                    info: 'info'
+                };
+
+                toast.className = `pointer-events-auto flex items-center gap-3 px-4 py-3.5 rounded-2xl border shadow-2xl text-sm font-medium transform translate-y-4 opacity-0 transition-all duration-300 ${colors[type] || colors.info}`;
+                toast.innerHTML = `
+                    <i data-lucide="${icons[type] || 'info'}" class="w-5 h-5 shrink-0"></i>
+                    <span class="leading-snug">${message}</span>
+                `;
+
+                container.appendChild(toast);
+                lucide.createIcons({ root: toast });
+
+                requestAnimationFrame(() => {
+                    toast.classList.remove('translate-y-4', 'opacity-0');
+                });
+
+                setTimeout(() => {
+                    toast.classList.add('opacity-0', 'translate-y-2');
+                    setTimeout(() => toast.remove(), 300);
+                }, 3800);
+            }
+
+            // --- 3. Input Helpers (Paste, Clear, Sample) ---
+            urlInput.addEventListener('input', () => {
+                clearBtn.classList.toggle('hidden', urlInput.value.trim() === '');
+                hideError();
+            });
+
+            clearBtn.addEventListener('click', () => {
+                urlInput.value = '';
+                clearBtn.classList.add('hidden');
+                hideError();
+                urlInput.focus();
+            });
+
+            pasteBtn.addEventListener('click', async () => {
+                try {
+                    if (navigator.clipboard && navigator.clipboard.readText) {
+                        const text = await navigator.clipboard.readText();
+                        if (text) {
+                            urlInput.value = text.trim();
+                            clearBtn.classList.remove('hidden');
+                            hideError();
+                            showToast('Tautan berhasil ditempel dari clipboard!', 'success');
+                        } else {
+                            showToast('Clipboard kosong. Salin tautan TikTok terlebih dahulu.', 'info');
+                        }
+                    } else {
+                        throw new Error('Clipboard API unavailable');
+                    }
+                } catch (err) {
+                    urlInput.focus();
+                    showToast('Tekan Ctrl+V (atau tahan & Tempel) di kolom input.', 'info');
+                }
+            });
+
+            trySampleBtn.addEventListener('click', () => {
+                urlInput.value = 'https://www.tiktok.com/@kreator.nusantara/video/7349821049281723654';
+                clearBtn.classList.remove('hidden');
+                hideError();
+                downloadForm.dispatchEvent(new Event('submit'));
+            });
+
+            // --- 4. Validation Logic ---
+            function isValidTikTokUrl(url) {
+                if (!url) return false;
+                const trimmed = url.trim();
+                const pattern = /^(https?:\/\/)?(www\.|m\.|vm\.|vt\.)?tiktok\.com\/.+/i;
+                return pattern.test(trimmed);
+            }
+
+            function showError(msg) {
+                errorMessage.textContent = msg;
+                errorBox.classList.remove('hidden');
+                gsap.fromTo(errorBox, { y: -8, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3 });
+            }
+
+            function hideError() {
+                errorBox.classList.add('hidden');
+            }
+
+            function setLoading(isLoading) {
+                submitBtn.disabled = isLoading;
+                urlInput.disabled = isLoading;
+                if (isLoading) {
+                    btnIcon.classList.add('hidden');
+                    btnSpinner.classList.remove('hidden');
+                    btnText.textContent = 'Memproses...';
+                } else {
+                    btnIcon.classList.remove('hidden');
+                    btnSpinner.classList.add('hidden');
+                    btnText.textContent = 'Unduh';
+                }
+            }
+
+            function formatDuration(seconds) {
+                if (!seconds || isNaN(seconds)) return '00:15';
+                const mins = Math.floor(seconds / 60);
+                const secs = Math.floor(seconds % 60);
+                return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+            }
+
+            // --- 5. API Integration with Smart Fallback ---
+            async function fetchTikTokData(url) {
+                const controller = new AbortController();
+                const timeoutId = setTimeout(() => controller.abort(), 7500);
+
+                try {
+                    const apiUrl = `https://www.tikwm.com/api/?url=${encodeURIComponent(url)}&hd=1`;
+                    const response = await fetch(apiUrl, {
+                        method: 'GET',
+                        signal: controller.signal
+                    });
+                    clearTimeout(timeoutId);
+
+                    if (!response.ok) {
+                        throw new Error('Respons jaringan tidak valid');
+                    }
+
+                    const json = await response.json();
+                    if (json && json.code === 0 && json.data) {
+                        const d = json.data;
+                        return {
+                            isDemo: false,
+                            id: d.id || Date.now().toString(),
+                            url: url,
+                            title: d.title || 'Video TikTok Tanpa Judul',
+                            cover: d.cover || d.origin_cover || 'https://placehold.co/400x600/27272a/e4e4e7?text=TikTok+Video',
+                            duration: formatDuration(d.duration),
+                            authorName: d.author?.nickname || 'Kreator TikTok',
+                            authorUsername: d.author?.unique_id ? `@${d.author.unique_id}` : '@tiktokuser',
+                            authorAvatar: d.author?.avatar || 'https://placehold.co/100x100/3f3f46/ffffff?text=TK',
+                            playUrl: d.play || '',
+                            hdPlayUrl: d.hdplay || d.play || '',
+                            wmPlayUrl: d.wmplay || d.play || '',
+                            musicUrl: d.music || d.music_info?.play || '',
+                            timestamp: Date.now()
+                        };
+                    } else {
+                        throw new Error(json.msg || 'Video tidak ditemukan atau bersifat privat');
+                    }
+                } catch (error) {
+                    clearTimeout(timeoutId);
+                    console.warn('API publik gagal atau diblokir CORS, beralih ke mode simulasi:', error);
+                    return createFallbackData(url);
+                }
+            }
+
+            function createFallbackData(url) {
+                const userMatch = url.match(/@([a-zA-Z0-9_.]+)/);
+                const username = userMatch ? userMatch[1] : 'kreator.kreatif';
+                const displayName = username
+                    .split(/[._]/)
+                    .map(w => w.charAt(0).toUpperCase() + w.slice(1))
+                    .join(' ');
+
+                return {
+                    isDemo: true,
+                    id: 'demo_' + Date.now(),
+                    url: url,
+                    title: 'Menjelajahi keindahan alam Indonesia saat matahari terbit! ✨🇮🇩 #fyp #indonesia #pesonaindonesia #cinematic',
+                    cover: 'https://placehold.co/450x700/27272a/e4e4e7?text=Pratinjau+Video+HD',
+                    duration: '00:24',
+                    authorName: displayName || 'Kreator Nusantara',
+                    authorUsername: `@${username}`,
+                    authorAvatar: `https://placehold.co/120x120/3f3f46/ffffff?text=${username.substring(0, 2).toUpperCase()}`,
+                    playUrl: '#demo-mp4',
+                    hdPlayUrl: '#demo-hd',
+                    wmPlayUrl: '#demo-wm',
+                    musicUrl: '#demo-mp3',
+                    timestamp: Date.now()
+                };
+            }
+
+            // --- 6. Form Submit Handler ---
+            downloadForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const rawUrl = urlInput.value.trim();
+
+                if (!rawUrl) {
+                    showError('Silakan masukkan atau tempel tautan video TikTok terlebih dahulu.');
+                    urlInput.focus();
+                    return;
+                }
+
+                if (!isValidTikTokUrl(rawUrl)) {
+                    showError('Tautan tidak valid! Pastikan tautan berasal dari tiktok.com, vm.tiktok.com, atau vt.tiktok.com.');
+                    urlInput.focus();
+                    return;
+                }
+
+                hideError();
+                setLoading(true);
+
+                const startTime = Date.now();
+                const videoData = await fetchTikTokData(rawUrl);
+                const elapsed = Date.now() - startTime;
+                if (elapsed < 600) {
+                    await new Promise(r => setTimeout(r, 600 - elapsed));
+                }
+
+                setLoading(false);
+                renderResult(videoData);
+                saveToHistory(videoData);
+
+                if (videoData.isDemo) {
+                    showToast('Pratinjau simulasi siap! Pilih format unduhan di bawah.', 'info');
+                } else {
+                    showToast('Video berhasil ditemukan! Silakan pilih format unduhan.', 'success');
+                }
+            });
+
+            // --- 7. Render Result Card ---
+            function renderResult(data) {
+                currentVideoData = data;
+                
+                demoNotice.classList.toggle('hidden', !data.isDemo);
+                resBadge.textContent = data.isDemo ? 'Mode Simulasi' : 'Tanpa Watermark';
+                resBadge.className = data.isDemo 
+                    ? 'absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-zinc-700 text-zinc-100 text-[11px] font-bold uppercase tracking-wider shadow border border-white/15'
+                    : 'absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-zinc-100 text-zinc-950 text-[11px] font-bold uppercase tracking-wider shadow';
+
+                resThumbnail.src = data.cover;
+                resDuration.innerHTML = `<i data-lucide="clock" class="w-3 h-3 text-zinc-300"></i> ${data.duration}`;
+                resAvatar.src = data.authorAvatar;
+                resAuthorName.textContent = data.authorName;
+                resAuthorUsername.textContent = data.authorUsername;
+                resTitle.textContent = data.title;
+
+                resultContainer.classList.remove('hidden');
+                lucide.createIcons({ root: resultContainer });
+
+                gsap.fromTo(resultContainer,
+                    { y: 24, opacity: 0 },
+                    { y: 0, opacity: 1, duration: 0.6, ease: 'power3.out' }
+                );
+
+                lenis.scrollTo(resultContainer, { offset: -90 });
+            }
+
+            // --- 8. Download Trigger Handler ---
+            async function handleFileDownload(type) {
+                if (!currentVideoData) return;
+
+                const labels = {
+                    wm: 'MP4 (Dengan Watermark)',
+                    hd: 'MP4 HD (Tanpa Watermark)',
+                    mp3: 'Audio MP3'
+                };
+
+                if (currentVideoData.isDemo) {
+                    showToast(`Simulasi unduhan ${labels[type]} berhasil dimulai!`, 'success');
+                    return;
+                }
+
+                const targetUrl = type === 'hd' ? currentVideoData.hdPlayUrl : (type === 'mp3' ? currentVideoData.musicUrl : (currentVideoData.wmPlayUrl || currentVideoData.playUrl));
+                
+                if (!targetUrl) {
+                    showToast(`Tautan untuk format ${labels[type]} tidak tersedia pada video ini.`, 'error');
+                    return;
+                }
+
+                showToast(`Menyiapkan file ${labels[type]}...`, 'info');
+
+                try {
+                    const response = await fetch(targetUrl);
+                    const blob = await response.blob();
+                    const blobUrl = URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    const ext = type === 'mp3' ? 'mp3' : 'mp4';
+                    const safeUser = currentVideoData.authorUsername.replace(/[^a-z0-9]/gi, '_');
+                    a.href = blobUrl;
+                    a.download = `4VZur_${safeUser}_${Date.now()}.${ext}`;
+                    document.body.appendChild(a);
+                    a.click();
+                    document.body.removeChild(a);
+                    URL.revokeObjectURL(blobUrl);
+                    showToast(`Berhasil mengunduh ${labels[type]}!`, 'success');
+                } catch (err) {
+                    window.open(targetUrl, '_blank', 'noopener,noreferrer');
+                    showToast(`Membuka media ${labels[type]} di tab baru...`, 'success');
+                }
+            }
+
+            dlNoWmBtn.addEventListener('click', () => handleFileDownload('wm'));
+            dlHdBtn.addEventListener('click', () => handleFileDownload('hd'));
+            dlMp3Btn.addEventListener('click', () => handleFileDownload('mp3'));
+
+            // --- 9. Download History (localStorage) ---
+            function getHistory() {
+                try {
+                    return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+                } catch {
+                    return [];
+                }
+            }
+
+            function saveToHistory(item) {
+                let history = getHistory();
+                history = history.filter(h => h.url !== item.url);
+                history.unshift(item);
+                if (history.length > 9) history = history.slice(0, 9);
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(history));
+                renderHistory();
+            }
+
+            function renderHistory() {
+                const history = getHistory();
+                historyGrid.innerHTML = '';
+
+                if (history.length === 0) {
+                    emptyHistory.classList.remove('hidden');
+                    clearHistoryBtn.classList.add('hidden');
+                    return;
+                }
+
+                emptyHistory.classList.add('hidden');
+                clearHistoryBtn.classList.remove('hidden');
+
+                history.forEach((item, index) => {
+                    const card = document.createElement('div');
+                    card.className = 'p-3.5 rounded-2xl glass-card flex items-center gap-3.5 group';
+                    
+                    const dateStr = new Date(item.timestamp).toLocaleDateString('id-ID', {
+                        day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit'
+                    });
+
+                    card.innerHTML = `
+                        <img src="${item.cover}" alt="Thumbnail" class="w-16 h-20 rounded-xl object-cover bg-zinc-800 shrink-0 border border-white/10" onerror="this.src='https://placehold.co/150x200/27272a/e4e4e7?text=TikTok'">
+                        <div class="flex-grow min-w-0">
+                            <div class="flex items-center justify-between gap-2">
+                                <p class="text-xs font-bold text-zinc-900 dark:text-white truncate">${item.authorUsername}</p>
+                                <span class="text-[10px] text-zinc-500 dark:text-zinc-400 shrink-0">${dateStr}</span>
+                            </div>
+                            <p class="text-xs text-zinc-600 dark:text-zinc-400 line-clamp-2 mt-1 leading-relaxed">${item.title}</p>
+                            <div class="mt-2.5 flex items-center gap-2">
+                                <button type="button" data-index="${index}" class="btn-interactive reload-history-btn px-2.5 py-1 rounded-lg bg-zinc-200/70 dark:bg-white/10 text-xs font-semibold text-zinc-900 dark:text-zinc-200 flex items-center gap-1 cursor-pointer">
+                                    <i data-lucide="download" class="w-3.5 h-3.5"></i> Unduh Ulang
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                    historyGrid.appendChild(card);
+                });
+
+                lucide.createIcons({ root: historyGrid });
+                ScrollTrigger.refresh();
+
+                // Bind reload buttons
+                document.querySelectorAll('.reload-history-btn').forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        const idx = parseInt(e.currentTarget.getAttribute('data-index'), 10);
+                        const selected = history[idx];
+                        if (selected) {
+                            urlInput.value = selected.url;
+                            clearBtn.classList.remove('hidden');
+                            renderResult(selected);
+                            showToast('Memuat ulang detail video dari riwayat.', 'info');
+                        }
+                    });
+                });
+            }
+
+            clearHistoryBtn.addEventListener('click', () => {
+                localStorage.removeItem(STORAGE_KEY);
+                renderHistory();
+                showToast('Semua riwayat unduhan telah dihapus.', 'info');
+            });
+
+            // --- 10. FAQ Accordion Interaction ---
+            document.querySelectorAll('.faq-trigger').forEach(trigger => {
+                trigger.addEventListener('click', () => {
+                    const item = trigger.parentElement;
+                    const isActive = item.classList.contains('active');
+                    
+                    document.querySelectorAll('.faq-item').forEach(el => el.classList.remove('active'));
+                    
+                    if (!isActive) {
+                        item.classList.add('active');
+                    }
+                    setTimeout(() => ScrollTrigger.refresh(), 350);
+                });
+            });
+
+            // Initial render of history on load
+            renderHistory();
+        });
+    </script>
+</body>
+</html>
